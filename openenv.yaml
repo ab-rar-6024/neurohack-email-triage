@@ -1,0 +1,58 @@
+name: email-triage-agent
+version: "1.0.0"
+description: >
+  A real-world environment where an AI agent triages an email inbox —
+  classifying spam, assigning priority levels (urgent/high/normal/low),
+  applying structured labels, and drafting reply stubs for escalations.
+  Designed to evaluate LLM agents on judgment, context understanding,
+  and business-critical decision-making.
+
+author: NeuroHack
+tags:
+  - openenv
+  - email
+  - triage
+  - nlp
+  - real-world
+  - rl
+  - agent-evaluation
+
+tasks:
+  - name: easy
+    description: Spam detection and basic priority classification across 6 emails.
+    difficulty: easy
+    max_steps: 6
+    reward_range: [0.0, 1.0]
+
+  - name: medium
+    description: Multi-label triage with SLA-awareness across 6 ambiguous emails.
+    difficulty: medium
+    max_steps: 6
+    reward_range: [0.0, 1.0]
+
+  - name: hard
+    description: >
+      Full inbox-zero agent: priority + spam + labels + professional reply
+      stubs for urgent/high emails across 8 emails including edge cases.
+    difficulty: hard
+    max_steps: 8
+    reward_range: [0.0, 1.0]
+
+interface:
+  observation: Observation
+  action: Action
+  reward: Reward
+  methods:
+    - reset
+    - step
+    - state
+
+environment:
+  python: ">=3.10"
+  framework: openenv-core
+  api: openai-compatible
+
+hf_space:
+  sdk: docker
+  tags:
+    - openenv
